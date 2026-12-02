@@ -4,57 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoDL Keeper</title>
-<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png?v=122">
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
-<body>
+<body class="extension-popup">
 <main>
-<header><img id="brand-icon" width="32" height="32" alt="" hidden><h1>AutoDL Keeper</h1></header>
+<header><img src="icons/icon-48.png" width="32" height="32" alt=""><h1>AutoDL Keeper</h1></header>
 <div class="views">
-<div id="dashboard">
-<section aria-labelledby="progress">
-<h2 id="progress">下次自动保活</h2>
-<p id="countdown">等待配置</p>
-<p id="last"></p>
-<p id="state" role="status">等待运行</p>
-<details id="log-details" hidden>
-<summary>执行日志</summary>
-<ol id="events"></ol>
-</details>
+<section>
+<h2>浏览器登录状态</h2>
+<p id="state" role="status">正在检查 AutoDL 页面…</p>
+<p class="hint">请在 Edge 中登录 AutoDL，并保持普通容器实例列表页打开。无需输入网页令牌或启动本机服务。</p>
+<p class="hint">定时保活仍由 GitHub Actions 执行；此扩展负责本机查看和手动操作。</p>
 </section>
 <section aria-labelledby="instances">
-<div class="section-heading">
-<h2 id="instances">实例健康</h2>
-<button id="load" class="secondary" disabled>刷新</button>
-</div>
-<p id="instance-status" role="status">正在读取设置…</p>
+<div class="section-heading"><h2 id="instances">实例状态</h2><button id="load" class="secondary">刷新</button></div>
+<p id="instance-status" role="status"></p>
 <div id="list"></div>
-<button id="run" disabled>手动开关机</button>
+<button id="run" disabled>手动无卡开关机</button>
 <div id="run-confirmation" hidden>
 <p id="run-summary"></p>
 <button id="confirm-run">确认执行</button>
 <button id="cancel-run" class="secondary">取消</button>
 </div>
 </section>
-</div>
-<section id="settings" aria-labelledby="settings-title" hidden>
-<h2 id="settings-title" tabindex="-1">设置</h2>
-<p id="configured" role="status"></p>
-
-<label for="token">AutoDL 网页令牌</label>
-<input id="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help">
-<p id="token-help">留空沿用已保存的令牌。粘贴新令牌并保存即可替换。</p>
-<label><input id="local-auto" type="checkbox" checked> 启用本机自动保活</label>
-<p>使用 GitHub Actions 时可关闭此项，仍可查询和手动运行。</p>
-<div class="row">
-<button id="save" disabled>保存设置</button>
-<button id="forget" class="secondary" disabled>清除令牌</button>
-</div>
+<section>
+<h2>执行状态</h2>
+<p id="job-state">无运行中的批次</p>
+<details id="log-details" hidden><summary>执行日志</summary><ol id="events"></ol></details>
 </section>
 </div>
 <p id="message" role="status"></p>
-<footer><button id="settings-toggle" class="secondary" aria-controls="settings" aria-expanded="false">设置</button></footer>
 </main>
 </body>
 </html>

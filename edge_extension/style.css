@@ -27,6 +27,7 @@ section {
 }
 section p, #message, #list { color: var(--muted); }
 #state, #last { font-size: .93rem; margin-top: .2rem; }
+.hint { margin-top: .35rem; font-size: .88rem; }
 #last:empty, #message:empty, #events:empty { display: none; }
 #countdown { color: var(--blue); font-size: 1.12rem; font-weight: 650; font-variant-numeric: tabular-nums; margin-top: .25rem; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
