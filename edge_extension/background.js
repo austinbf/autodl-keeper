@@ -19,7 +19,12 @@ async function ask(tabId, action, uuid) {
   try {
     answer = await chrome.tabs.sendMessage(tabId, {action, uuid});
   } catch (_) {
-    throw new Error('无法读取 AutoDL 页面；请刷新实例列表后重试');
+    try {
+      await chrome.scripting.executeScript({target: {tabId}, files: ['content.js']});
+      answer = await chrome.tabs.sendMessage(tabId, {action, uuid});
+    } catch (_) {
+      throw new Error('无法读取 AutoDL 页面；请确认已登录并打开普通容器实例列表');
+    }
   }
   if (!answer?.ok) throw new Error(answer?.error || 'AutoDL 页面没有响应');
   return answer;

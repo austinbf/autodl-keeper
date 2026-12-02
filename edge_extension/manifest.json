@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
   "name": "AutoDL Keeper",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "使用已登录的 AutoDL 页面查看实例并手动执行无卡开关机。",
   "permissions": [
     "tabs",
+    "scripting",
     "storage",
     "alarms",
     "notifications"
